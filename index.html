@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G30 Pay - Painel de CS Ultimate</title>
+    <!-- Tailwind CSS CDN para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Personalização premium da scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ea580c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
+        }
+        
+        /* Efeitos de brilho e animação premium */
+        .neon-border {
+            box-shadow: 0 0 15px rgba(234, 88, 12, 0.15);
+        }
+        @keyframes pulse-orange {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        .animate-pulse-orange {
+            animation: pulse-orange 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#030712] text-slate-100 min-h-screen antialiased flex flex-col">
+
+    <!-- Notificação Flutuante (Toast) para Ações de Cópia -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-out bg-orange-500 text-slate-950 font-extrabold px-5 py-3.5 rounded-2xl shadow-xl shadow-orange-500/20 flex items-center gap-2">
+        <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toast-message">Copiado com sucesso!</span>
+    </div>
+
+    <!-- Cabeçalho Principal (Visual Moderno e Clean) -->
+    <header class="border-b border-orange-500/10 bg-[#090d16]/80 backdrop-blur sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Logótipo G30 Pay -->
+                <div class="bg-gradient-to-tr from-orange-600 to-amber-500 p-2.5 rounded-xl shadow-lg shadow-orange-500/20 relative overflow-hidden group cursor-pointer" onclick="switchTab('tab-overview')">
+                    <span class="absolute top-0 left-0 w-full h-1 bg-white/20"></span>
+                    <svg class="w-6 h-6 text-slate-950 transform group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-black text-2xl tracking-tighter bg-gradient-to-r from-orange-500 via-amber-400 to-white bg-clip-text text-transparent">G30 PAY</h1>
+                        <span class="text-[9px] bg-slate-800 text-slate-400 border border-slate-700 px-1.5 py-0.5 rounded-md font-bold uppercase tracking-widest">CS Hub</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-400 tracking-wider uppercase">Painel de CS & Treinamento Ativo</p>
+                </div>
+            </div>
+            
+            <!-- Links Rápidos de Respostas do CS no Header -->
+            <div class="flex items-center gap-3">
+                <a href="https://docs.google.com/spreadsheets/d/1FAIpQLScrY9qEqKB55BWvGfBn8lecwqthIQMaq_Evqp7QHNjjE3--pw/edit?usp=sharing" target="_blank" class="hidden md:inline-flex items-center gap-1.5 bg-orange-600/10 hover:bg-orange-600/20 border border-orange-500/20 px-3.5 py-2 rounded-xl text-xs font-bold text-orange-400 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Respostas CCP (Forms)
+                </a>
+                
+                <!-- Barra de Pesquisa Global Rápida -->
+                <div class="relative hidden lg:block w-72">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                        <svg class="h-5 w-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </span>
+                    <input type="text" id="global-search" oninput="searchEverything()" placeholder="Pesquisar taxas, notas fiscais, devolução, FAQ..." class="w-full pl-10 pr-4 py-2 bg-[#030712]/95 border border-slate-800 rounded-xl text-xs placeholder-slate-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all text-slate-100">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu de Navegação por Abas (Tab Navigation) -->
+    <div class="border-b border-slate-900 bg-[#030712]/95 sticky top-0 z-30 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex space-x-1 py-3 overflow-x-auto justify-start md:justify-center" aria-label="Tabs">
+                <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="active-tab px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-[#090d16] text-orange-500 border border-orange-500/10 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Diferenciais
+                </button>
+                <button onclick="switchTab('tab-simulator')" id="btn-tab-simulator" class="px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    Tabela de Taxas
+                </button>
+                <button onclick="switchTab('tab-videos')" id="btn-tab-videos" class="px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center gap-2 relative">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Operação do Terminal & Vídeos
+                    <span class="absolute -top-1 -right-1 flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span></span>
+                </button>
+                <button onclick="switchTab('tab-registration')" id="btn-tab-registration" class="px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                    Fluxos & Devolução
+                </button>
+                <button onclick="switchTab('tab-scripts')" id="btn-tab-scripts" class="px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    Roteiro de Vendas
+                </button>
+                <button onclick="switchTab('tab-faq')" id="btn-tab-faq" class="px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Dúvidas Fiscais & FAQ
+                </button>
+                <!-- NOVA ABA: Assistente de Inteligência Artificial -->
+                <button onclick="switchTab('tab-ai-copilot')" id="btn-tab-ai-copilot" class="px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-orange-400 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-orange-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.002 0 0014 18.469V19a2 2 0 11-4 0v-.747c0-1.16-.39-2.235-1.047-2.613z"></path>
+                    </svg>
+                    Assistente IA ✨
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal Dinâmico -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ABA 1: APRESENTAÇÃO E DIFERENCIAIS -->
+        <div id="tab-overview" class="tab-content block space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Lions Tier -->
+                <div class="bg-[#090d16] border border-slate-900 rounded-2xl p-6 space-y-4 relative overflow-hidden group hover:border-orange-500/30 transition-all">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-orange-500/5 rounded-full blur-xl group-hover:bg-orange-500/10 transition-all"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-orange-500/10 p-2.5 rounded-xl text-orange-500">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-lg">Cliente Lions</h3>
+                            <p class="text-xs text-orange-400 font-semibold uppercase tracking-wider">Zero Mensalidade</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">
+                        O parceiro não paga mensalidade para utilizar. Basta movimentar na maquininha normalmente na rotina comercial habitual.
+                    </p>
+                    <div class="pt-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-lg font-medium">
+                            Mensalidade: R$ 0,00
+                        </span>
+                    </div>
+                </div>
+
+                <!-- G30 Pro Tier -->
+                <div class="bg-[#090d16] border border-slate-900 rounded-2xl p-6 space-y-4 relative overflow-hidden group hover:border-orange-500/30 transition-all">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-orange-500/5 rounded-full blur-xl group-hover:bg-orange-500/10 transition-all"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-orange-500/10 p-2.5 rounded-xl text-orange-500">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-lg">G30 Pro</h3>
+                            <p class="text-xs text-orange-400 font-semibold uppercase tracking-wider">Isenção por Volume</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">
+                        Mensalidade de <strong class="text-white">R$ 157,00</strong>. Ao movimentar a partir de <strong class="text-white">R$ 30.000/mês</strong>, o cliente fica isento do pagamento da taxa de manutenção.
+                    </p>
+                    <div class="pt-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-lg font-medium">
+                            Isento acima de R$ 30k/mês
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Recebimento Rápido -->
+                <div class="bg-[#090d16] border border-slate-900 rounded-2xl p-6 space-y-4 relative overflow-hidden group hover:border-orange-500/30 transition-all">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-orange-500/5 rounded-full blur-xl group-hover:bg-orange-500/10 transition-all"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-orange-500/10 p-2.5 rounded-xl text-orange-500">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-lg">Liquidação Rápida</h3>
+                            <p class="text-xs text-orange-400 font-semibold uppercase tracking-wider">Dinheiro na Hora</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">
+                        Na <strong class="text-white">Conta Digital G30 Pay</strong>, o valor cai em poucas horas ou, em muitos casos, em até <strong class="text-white">30 minutos</strong>. Outros bancos: até 2 dias úteis.
+                    </p>
+                    <div class="pt-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-lg font-medium">
+                            Em até 30 minutos na conta
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Parcelamento de Alto Impacto -->
+                <div class="bg-[#090d16] border border-slate-900 rounded-2xl p-6 space-y-4 relative overflow-hidden group hover:border-orange-500/30 transition-all">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-orange-500/5 rounded-full blur-xl group-hover:bg-orange-500/10 transition-all"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-orange-500/10 p-2.5 rounded-xl text-orange-400">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-lg">Até 24x Parcelado</h3>
+                            <p class="text-xs text-orange-400 font-semibold uppercase tracking-wider">Sem Barreiras</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">
+                        Venda com parcelamento super estendido de <strong class="text-white">até 21x para qualquer bandeira</strong>, e <strong class="text-white">até 24x para Visa e Elo</strong>.
+                    </p>
+                    <div class="pt-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-lg font-medium">
+                            Até 24 parcelas disponíveis
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 2: TABELA DE TAXAS (IMAGEM ORIGINAL CONSULTIVA COM URL ENCODED) -->
+        <div id="tab-simulator" class="tab-content hidden space-y-8">
+            <div class="bg-[#090d16] border border-slate-900 rounded-3xl p-6 flex flex-col items-center">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between w-full gap-4 mb-6 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-orange-500/10 p-2 rounded-xl text-orange-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Tabela de Taxas Oficial</h3>
+                            <p class="text-xs text-slate-400">Tabela de referência para a base de R$ 1.000,00 de faturamento.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="Tabela%20de%20taxas%20.jpeg" target="_blank" class="text-xs bg-[#030712] hover:bg-orange-500 hover:text-slate-950 px-4 py-2 border border-slate-800 text-slate-300 rounded-xl font-bold transition-all flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Abrir Imagem em Tela Cheia
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Container Especial para Exibição da Imagem Original codificada -->
+                <div class="w-full max-w-3xl bg-[#030712] border border-slate-800 p-4 rounded-2xl flex justify-center shadow-inner relative group">
+                    <img src="Tabela%20de%20taxas%20.jpeg" alt="Tabela de taxas" class="rounded-xl border border-slate-800 max-w-full h-auto object-contain transition-all" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=1000';">
+                </div>
+                
+                <p class="text-[10px] text-slate-500 mt-4 text-center italic">Estas informações destinam-se a simulação, as taxas e valores podem ser atualizados a qualquer momento pela PinPag.</p>
+            </div>
+        </div>
+
+        <!-- ABA 3: VÍDEOS DE TREINAMENTO & OPERAÇÃO DO TERMINAL (MANUAL CONSULTIVO COM URL ENCODED) -->
+        <div id="tab-videos" class="tab-content hidden space-y-8">
+            <!-- Central de Informações -->
+            <div class="bg-gradient-to-r from-orange-950/20 to-slate-900 border border-orange-500/10 rounded-3xl p-6">
+                <div class="flex items-center gap-3">
+                    <div class="bg-orange-500/10 p-2.5 rounded-xl text-orange-500">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Manual e Vídeos de Apoio Técnico</h2>
+                        <p class="text-xs text-slate-400">Consulte abaixo as instruções de operação da maquininha física G30 Pay e do portal web.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MANUAL CONSULTIVO DO TERMINAL -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Guia de Teclado e Operação do G30 -->
+                <div class="lg:col-span-5 bg-[#090d16] border border-orange-500/10 p-6 rounded-3xl space-y-6">
+                    <div>
+                        <span class="text-[9px] bg-orange-500/10 border border-orange-500/20 text-orange-400 px-2 py-0.5 rounded-md font-bold uppercase tracking-widest">Manual do Dispositivo</span>
+                        <h3 class="text-lg font-black text-white mt-2">Passo a Passo de Venda no Terminal</h3>
+                        <p class="text-xs text-slate-400 mt-1">Siga este roteiro para instruir o lojista por telefone ou chat.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Passo 1 -->
+                        <div class="bg-[#030712] border border-slate-800 p-4 rounded-2xl relative">
+                            <span class="absolute top-4 right-4 bg-orange-500/10 text-orange-500 w-5 h-5 rounded-full flex items-center justify-center text-xs font-black">1</span>
+                            <h4 class="text-xs font-black text-white uppercase tracking-wider">Ligar e Iniciar</h4>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                                Pressione o botão de energia. No ecrã principal, o terminal exibirá <strong>"G30 PAY READY"</strong>. Para iniciar uma nova venda, basta carregar na tecla verde ou clicar na opção de ecrã <strong>"Realizar Venda"</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Passo 2 -->
+                        <div class="bg-[#030712] border border-slate-800 p-4 rounded-2xl relative">
+                            <span class="absolute top-4 right-4 bg-orange-500/10 text-orange-500 w-5 h-5 rounded-full flex items-center justify-center text-xs font-black">2</span>
+                            <h4 class="text-xs font-black text-white uppercase tracking-wider">Escolha da Modalidade</h4>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                                Insira o valor da transação e prima <strong>[Avançar]</strong>. No ecrã de modalidade selecione: <br>
+                                <strong class="text-orange-400">Débito</strong>, <strong class="text-orange-400">Crédito à Vista</strong>, <strong class="text-orange-400">Crédito Parcelado Titular</strong> (taxa para o comprador) ou <strong class="text-orange-400">Crédito Parcelado Estabelecimento</strong> (taxa para a loja).
+                            </p>
+                        </div>
+
+                        <!-- Passo 3 -->
+                        <div class="bg-[#030712] border border-slate-800 p-4 rounded-2xl relative">
+                            <span class="absolute top-4 right-4 bg-orange-500/10 text-orange-500 w-5 h-5 rounded-full flex items-center justify-center text-xs font-black">3</span>
+                            <h4 class="text-xs font-black text-white uppercase tracking-wider">Parâmetros de Retorno</h4>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                                Escolha o perfil de retorno comercial necessário para a operação carregando na opção correspondente de <strong>[R0 a R9]</strong> para calibrar as taxas promocionais e prima <strong>[Avançar]</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Recursos Extras -->
+                        <div class="bg-[#030712] border border-orange-500/10 p-4 rounded-2xl relative">
+                            <h4 class="text-xs font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Recursos Extras (Menu Serviços)
+                            </h4>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-semibold">
+                                🔹 <strong>Seguro Auto:</strong> O lojista ganha R$ 50,00 por preenchimento de proposta para simulação comercial.<br>
+                                🔹 <strong>Crédito Pessoal:</strong> Módulo opcional para faturamento.<br>
+                                🔹 <strong>Gideão:</strong> Consulta e parcelamento de multas e IPVA estaduais diretamente no terminal.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de Vídeos e Instruções Operacionais (FONTES CODIFICADAS %20 PARA SUPORTE E REPRODUÇÃO NO NAVEGADOR) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Video 1: Conta Digital Web -->
+                    <div class="bg-[#090d16] border border-slate-900 rounded-3xl p-6 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[9px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2.5 py-1 rounded-lg font-black uppercase tracking-widest">Portal Web</span>
+                                <h3 class="text-lg font-bold text-white mt-2">Navegando na Conta Digital G30 Pay</h3>
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">Vídeo #1</span>
+                        </div>
+
+                        <!-- Player de Vídeo Nativo para Vídeo 1 (Ficheiro Local com URL codificada) -->
+                        <div class="aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800 relative shadow-inner group">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4 z-10 pointer-events-none group-hover:opacity-0 transition-opacity">
+                                <p class="text-xs text-orange-400 font-bold">Navegação Prática & Layout Web</p>
+                            </div>
+                            <video class="w-full h-full object-contain" controls preload="auto" playsinline>
+                                <source src="WhatsApp%20Video%202026-06-22%20at%2009.23.57%20(1).mp4" type="video/mp4">
+                                O seu navegador não suporta a reprodução de ficheiros MP4.
+                            </video>
+                        </div>
+
+                        <!-- Tópicos do Vídeo 1 -->
+                        <div class="bg-[#030712] p-4 rounded-xl border border-slate-850 space-y-3">
+                            <h4 class="text-xs font-extrabold text-orange-400 uppercase tracking-widest">Estrutura e Recursos do Portal</h4>
+                            <ul class="text-xs text-slate-300 space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-orange-500 font-bold">0:01</span>
+                                    <span><strong>Página Inicial:</strong> Visão do Saldo total da conta, Próximos Lançamentos (compras parceladas futuras) e Transações dos últimos 3 dias.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-orange-500 font-bold">1:02</span>
+                                    <span><strong>Menu Lateral Esquerdo:</strong> Acesso rápido a Dados Cadastrais, Taxas & Tarifas ativas e Dispositivos homologados.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Video 2: Maquininha Física -->
+                    <div class="bg-[#090d16] border border-slate-900 rounded-3xl p-6 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[9px] bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2.5 py-1 rounded-lg font-black uppercase tracking-widest">Maquininha Física</span>
+                                <h3 class="text-lg font-bold text-white mt-2">Operando e Simulando na Maquininha</h3>
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">Vídeo #2</span>
+                        </div>
+
+                        <!-- Player de Vídeo Nativo para Vídeo 2 (Ficheiro Local com URL codificada) -->
+                        <div class="aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800 relative shadow-inner group">
+                            <video class="w-full h-full object-contain" controls preload="auto" playsinline>
+                                <source src="WhatsApp%20Video%202026-06-22%20at%2009.23.57.mp4" type="video/mp4">
+                                O seu navegador não suporta a reprodução de ficheiros MP4.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ABA 4: FLUXOS DE REGISTRO & FLUXO DE DEVOLUÇÃO -->
+        <div id="tab-registration" class="tab-content hidden space-y-8">
+            
+            <!-- CENTRAL DE CONTROLE DE RESPOSTAS (ÁREA DO CS) -->
+            <div class="bg-gradient-to-r from-orange-950/30 to-slate-900 border border-orange-500/20 rounded-3xl p-6 relative overflow-hidden">
+                <div class="absolute -right-24 -top-24 w-72 h-72 bg-orange-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                    <div class="space-y-2">
+                        <span class="text-[9px] bg-orange-500/15 text-orange-400 border border-orange-500/30 px-2.5 py-1 rounded-md font-black uppercase tracking-widest">Painel Operacional</span>
+                        <h2 class="text-xl md:text-2xl font-black text-white">Controle de Cadastros (Exclusivo CS)</h2>
+                        <p class="text-xs md:text-sm text-slate-300">
+                            Acompanhe os cadastros recebidos do formulário de CCP e Conta Digital em tempo real para ativar as maquininhas.
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-3 w-full lg:w-auto">
+                        <a href="https://docs.google.com/spreadsheets/d/1FAIpQLScrY9qEqKB55BWvGfBn8lecwqthIQMaq_Evqp7QHNjjE3--pw/edit?usp=sharing" target="_blank" class="flex-1 lg:flex-initial inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-slate-950 text-xs font-black py-3.5 px-5 rounded-xl transition-all shadow-lg shadow-orange-500/10 whitespace-nowrap">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            Ver Respostas CCP (Forms)
+                        </a>
+                        <a href="https://g30pay.pinpag.com.br/#/" target="_blank" class="flex-1 lg:flex-initial inline-flex items-center justify-center gap-2 bg-[#090d16] hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-bold py-3.5 px-5 rounded-xl transition-all whitespace-nowrap">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                            Painel Conta Digital Pinpag
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLUXO OFICIAL DE DEVOLUÇÃO E CANCELAMENTO -->
+            <div class="bg-gradient-to-b from-[#0e1626] to-[#090d16] border border-red-500/20 rounded-3xl p-6 space-y-6">
+                <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                    <div class="bg-red-500/10 p-2.5 rounded-xl text-red-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 15v-1a4 4 0 00-4-4H8m0 0l3 3m-3-3l3-3m9 14V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16l4-2 4 2 4-2 4 2z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-white">Fluxo de Devolução & Cancelamento</h3>
+                        <p class="text-xs text-slate-400">Procedimento operacional padrão caso o lojista desista do terminal físico.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Passo 1: Contorno -->
+                    <div class="bg-[#030712] border border-slate-850 p-5 rounded-2xl relative space-y-2">
+                        <span class="absolute top-4 right-4 bg-orange-500/10 text-orange-400 px-2 py-0.5 rounded text-[10px] font-bold">Fase 1</span>
+                        <h4 class="text-sm font-bold text-white uppercase tracking-wider">1. Tentar Contornar</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Antes de aceitar a devolução, o CS deve reforçar os benefícios exclusivos da G30 Pay: liquidação em até 30 minutos na conta digital, faturamento e taxas flexíveis de retorno e suporte de CS.
+                        </p>
+                    </div>
+
+                    <!-- Passo 2: Coleta de Dados -->
+                    <div class="bg-[#030712] border border-slate-850 p-5 rounded-2xl relative space-y-2">
+                        <span class="absolute top-4 right-4 bg-red-500/10 text-red-400 px-2 py-0.5 rounded text-[10px] font-bold">Fase 2</span>
+                        <h4 class="text-sm font-bold text-white uppercase tracking-wider">2. Coleta de Informações</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Caso o cliente mantenha a decisão de cancelar, o CS deve recolher os dados obrigatórios e clicar abaixo para copiar:
+                        </p>
+                        <button onclick="copyToClipboard('Nome Completo/Razão Social:\nCNPJ:\nEndereço Completo com CEP:\nNúmero de Série (NS) da Maquininha:', 'Modelo de dados de devolução copiado!')" class="w-full mt-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 py-1.5 rounded-lg text-[10px] font-black tracking-wider transition-colors">
+                            Copiar Modelo de Coleta
+                        </button>
+                    </div>
+
+                    <!-- Passo 3: Logística Reversa -->
+                    <div class="bg-[#030712] border border-slate-850 p-5 rounded-2xl relative space-y-2">
+                        <span class="absolute top-4 right-4 bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded text-[10px] font-bold">Fase 3</span>
+                        <h4 class="text-sm font-bold text-white uppercase tracking-wider">3. Logística e Recolha</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Verifique a localização do cliente para definir o método de envio físico do equipamento:
+                        </p>
+                        <div class="bg-[#090d16] p-2.5 rounded-lg text-[10px] text-slate-300 border border-slate-800 space-y-1">
+                            <p>📍 <strong>Com Representante na Região:</strong> Agendar a visita do representante comercial PinPag diretamente no estabelecimento do cliente para recolha.</p>
+                            <p class="pt-1 border-t border-slate-800">📦 <strong>Sem Representante Comercial:</strong> Gerar um **Código de Postagem Reversa** nos Correios. O analista Daniel emitirá o código através do sistema administrativo Pinpag.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fluxos de Registro Físico/Digital -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Novo Cliente -->
+                <div class="bg-[#090d16] border border-slate-900 rounded-3xl p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg">Novo Cadastro</span>
+                            <span class="text-xs text-slate-500 font-mono">Completo</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Novo Cliente (Sem Máquina)</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Para parceiros que estão a entrar no ecossistema e necessitam de adquirir o equipamento físico e configurar as respetivas carteiras digitais.
+                        </p>
+                        
+                        <div class="space-y-2 bg-[#030712] p-4 rounded-xl border border-slate-850 text-sm">
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Requisitos de Ativação</p>
+                            <div class="flex items-center gap-2 text-slate-300">
+                                <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Preenchimento do Perfil Comercial (CCP)</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-300">
+                                <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Criação de Conta Digital Pinpag G30</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row gap-3">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLScrY9qEqKB55BWvGfBn8lecwqthIQMaq_Evqp7QHNjjE3--pw/viewform" target="_blank" class="flex-grow inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-slate-950 text-sm font-bold py-3 px-4 rounded-xl transition-all shadow-lg shadow-orange-500/5">
+                            Abrir Formulário de Registro (CCP)
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                        <button onclick="copyToClipboard('https://docs.google.com/forms/d/e/1FAIpQLScrY9qEqKB55BWvGfBn8lecwqthIQMaq_Evqp7QHNjjE3--pw/viewform', 'Link do formulário copiado!')" class="bg-[#030712] hover:bg-slate-800 border border-slate-800 p-3 rounded-xl text-slate-300 transition-colors" title="Copiar link do formulário">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cliente Mega Feirão -->
+                <div class="bg-[#090d16] border border-slate-900 rounded-3xl p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg">Feirão / Eventos</span>
+                            <span class="text-xs text-slate-500 font-mono">Parcial</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Já Possui a Maquininha</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Destinado a parceiros que compraram a sua máquina diretamente em eventos presenciais ou no Mega Feirão da G30.
+                        </p>
+                        
+                        <div class="space-y-2 bg-[#030712] p-4 rounded-xl border border-slate-850 text-sm">
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Requisitos de Ativação</p>
+                            <div class="flex items-center gap-2 text-slate-500 line-through decoration-slate-600">
+                                <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Preenchimento do Formulário Comercial</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-300">
+                                <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Apenas abertura da Conta Digital Pinpag</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row gap-3">
+                        <a href="https://g30pay.pinpag.com.br/#/cadastro" target="_blank" class="flex-grow inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-slate-950 text-sm font-bold py-3 px-4 rounded-xl transition-all shadow-lg shadow-orange-500/5">
+                            Configurar Conta Digital
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                        <button onclick="copyToClipboard('https://g30pay.pinpag.com.br/#/cadastro', 'Link de registo da conta copiado!')" class="bg-[#030712] hover:bg-slate-800 border border-slate-800 p-3 rounded-xl text-slate-300 transition-colors" title="Copiar link de registo">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Outro Banco Recebimento -->
+            <div class="bg-[#090d16] border border-slate-900 rounded-3xl p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-orange-500/10 p-2.5 rounded-xl text-orange-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Recebimento noutro banco comercial?</h3>
+                            <p class="text-xs text-slate-400">Instruções para recolha de dados e transição de conta de liquidação</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-[#030712] px-3 py-1.5 border border-slate-850 rounded-xl text-slate-400 font-semibold self-start sm:self-auto">Prazo: Até 2 dias úteis</span>
+                </div>
+                
+                <p class="text-sm text-slate-300">
+                    Se o cliente não pretender utilizar a Conta Digital nativa G30 Pay, deverá recolher as informações listadas abaixo e submeter junto à equipa de suporte técnico.
+                </p>
+
+                <!-- Template de Cópia de WhatsApp -->
+                <div class="relative bg-[#030712] p-4 rounded-xl border border-slate-850 font-mono text-xs text-slate-300">
+                    <button onclick="copyRawTemplate()" class="absolute top-3.5 right-3.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 py-1.5 px-3 rounded-lg text-slate-400 hover:text-white transition-colors flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        Copiar Template
+                    </button>
+                    <div id="text-bank-template" class="space-y-1">
+                        <p class="text-orange-500 font-semibold mb-2"># Mensagem de Apoio ao Cliente:</p>
+                        <p>Olá! Para efetuar o registo da sua conta e programar os recebimentos das vendas diretamente no seu banco habitual, por favor envie-nos os seguintes dados detalhados abaixo:</p>
+                        <br>
+                        <p>🔹 Nome Completo / Razão Social:</p>
+                        <p>🔹 CNPJ:</p>
+                        <p>🔹 Banco:</p>
+                        <p>🔹 Agência:</p>
+                        <p>🔹 Número de Conta:</p>
+                        <p>🔹 Tipo de Conta (Corrente ou Poupança):</p>
+                        <br>
+                        <p>Lembramos que, nesta modalidade, o prazo para recebimento de vendas é de até 2 dias úteis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 5: ROTEIROS DE VENDA E SCRIPTS DE ABORDAGEM -->
+        <div id="tab-scripts" class="tab-content hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Guia de Quebra-Gelo -->
+                <div class="lg:col-span-5 bg-[#090d16] border border-slate-900 rounded-3xl p-6 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-orange-500/10 p-2 rounded-xl text-orange-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Perguntas de Abordagem (Sondagem de Dores)</h3>
+                    </div>
+
+                    <p class="text-sm text-slate-400">
+                        Use estas questões durante a chamada para identificar as falhas e os limites da maquininha atual do cliente.
+                    </p>
+
+                    <div class="space-y-3">
+                        <div class="bg-[#030712] p-4 rounded-xl border border-slate-850 hover:border-orange-500/30 transition-all cursor-pointer group" onclick="copyText('Hoje você utiliza qual maquininha no seu estabelecimento?', 'Pergunta copiada!')">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-[10px] font-bold text-orange-400 uppercase tracking-widest">Sondagem de Concorrência</span>
+                                <span class="text-slate-600 text-xs group-hover:text-slate-400 transition-colors">Copiar</span>
+                            </div>
+                            <p class="text-sm text-slate-200 font-medium">"Hoje você utiliza qual maquininha no seu estabelecimento?"</p>
+                        </div>
+
+                        <div class="bg-[#030712] p-4 rounded-xl border border-slate-850 hover:border-orange-500/30 transition-all cursor-pointer group" onclick="copyText('Qual é o tempo médio que costuma demorar a receber as suas vendas?', 'Pergunta copiada!')">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-[10px] font-bold text-orange-400 uppercase tracking-widest">Sondagem de Prazo</span>
+                                <span class="text-slate-600 text-xs group-hover:text-slate-400 transition-colors">Copiar</span>
+                            </div>
+                            <p class="text-sm text-slate-200 font-medium">"Qual é o tempo médio que costuma demorar a receber as suas vendas?"</p>
+                        </div>
+
+                        <div class="bg-[#030712] p-4 rounded-xl border border-slate-850 hover:border-orange-500/30 transition-all cursor-pointer group" onclick="copyText('Tem por hábito vender muito em parcelas na sua operação?', 'Pergunta copiada!')">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-[10px] font-bold text-orange-400 uppercase tracking-wider md:tracking-widest">Sondagem de Volume</span>
+                                <span class="text-slate-600 text-xs group-hover:text-slate-400 transition-colors">Copiar</span>
+                            </div>
+                            <p class="text-sm text-slate-200 font-medium">"Tem por hábito vender muito em parcelas na sua operação?"</p>
+                        </div>
+
+                        <div class="bg-[#030712] p-4 rounded-xl border border-slate-850 hover:border-orange-500/30 transition-all cursor-pointer group" onclick="copyText('Já perdeu algum negócio pelo fato de o cliente querer parcelar em mais parcelas do que as suportadas?', 'Pergunta copiada!')">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-[10px] font-bold text-orange-400 uppercase tracking-widest">Dor de Parcelamento</span>
+                                <span class="text-slate-600 text-xs group-hover:text-slate-400 transition-colors">Copiar</span>
+                            </div>
+                            <p class="text-sm text-slate-200 font-medium">"Já perdeu algum negócio pelo fato de o cliente querer parcelar em mais parcelas do que as suportadas?"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scripts de Posicionamento -->
+                <div class="lg:col-span-7 bg-[#090d16] border border-slate-900 rounded-3xl p-6 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-orange-500/10 p-2.5 rounded-xl text-orange-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Scripts de Contorno de Objeções</h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-[#030712] p-4 rounded-2xl border border-slate-850 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="text-xs font-bold text-orange-400 uppercase tracking-widest">Discurso Principal (Pitch de Ecossistema)</h4>
+                                <button onclick="copyText(document.getElementById('pitch-text-1').innerText, 'Discurso copiado!')" class="text-xs text-slate-400 hover:text-white font-medium flex items-center gap-1 transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                                    Copiar
+                                </button>
+                            </div>
+                            <p id="pitch-text-1" class="text-sm text-slate-300 leading-relaxed font-semibold">
+                                "A G30 Pay faz parte de todo o ecossistema G30. Muito além de ser uma simples solução para recebimentos em cartão, ela está conectada às novas ferramentas que estamos a implementar para melhorar a gestão do seu dia a dia. A nossa missão é consolidar os seus serviços e ferramentas num só portal."
+                            </p>
+                        </div>
+
+                        <div class="bg-[#030712] p-4 rounded-2xl border border-slate-850 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="text-xs font-bold text-rose-400 uppercase tracking-widest">Se o Cliente Reclamar de Taxas</h4>
+                                <button onclick="copyText(document.getElementById('pitch-text-2').innerText, 'Roteiro de objeção copiado!')" class="text-xs text-slate-400 hover:text-white font-medium flex items-center gap-1 transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                                    Copiar
+                                </button>
+                            </div>
+                            <p id="pitch-text-2" class="text-sm text-slate-300 leading-relaxed font-semibold">
+                                "Perfeitamente, compreendo a sua atenção à taxa. Além de garantirmos taxas muito competitivas, a G30 Pay traz benefícios agregados importantes para a rentabilidade global: liquidação rápida através da Conta Digital com até 12% de margem de retorno de transações, parcelamento alargado em até 21x (ou até 24x se forem cartões Visa/Elo) que ajuda a fechar mais negócios. Também permite efetuar consultas rápidas de débitos e multas no Gideão e pagar de forma imediata na maquininha!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ABA 6: PERGUNTAS FREQUENTES & MÓDULO FISCAL (FAQ) -->
+        <div id="tab-faq" class="tab-content hidden space-y-6">
+            
+            <!-- SEÇÃO DE COMPREENSÃO FISCAL DE ALTO IMPACTO (DÚVIDAS DO CLIENTE) -->
+            <div class="bg-gradient-to-r from-orange-950/20 to-slate-900 border border-orange-500/10 rounded-3xl p-6 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-orange-500/10 p-2.5 rounded-xl text-orange-500">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-white">Manual Fiscal do CS - Normas de Faturamento</h3>
+                        <p class="text-xs text-slate-400">Esclarecimentos vitais sobre emissão de Notas Fiscais para apoiar o cliente.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <!-- Dúvida 1 -->
+                    <div class="bg-[#030712] border border-slate-850 p-5 rounded-2xl space-y-2">
+                        <h4 class="text-xs font-black text-orange-400 uppercase tracking-wider">A Nota Fiscal é sobre o Retorno ou sobre o Valor Todo?</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            A Nota Fiscal será calculada <strong>sempre com base no valor real transacionado</strong> que foi liquidado na conta de faturamento do lojista.
+                        </p>
+                        <div class="bg-[#090d16] p-3 rounded-lg border border-slate-800 text-[11px] font-mono text-orange-300">
+                            <strong>Exemplo Prático:</strong><br>
+                            - Valor de Cálculo da Venda: R$ 10.000,00<br>
+                            - Margem de Retorno Configurada: R$ 100,00 (Até 12%)<br>
+                            - Valor Bruto Depositado na Conta: R$ 10.100,00<br>
+                            👉 <strong>Nota Fiscal Obrigatória: R$ 10.100,00</strong>
+                        </div>
+                    </div>
+
+                    <!-- Dúvida 2 -->
+                    <div class="bg-[#030712] border border-slate-850 p-5 rounded-2xl space-y-2">
+                        <h4 class="text-xs font-black text-orange-400 uppercase tracking-wider">Como funciona o alinhamento de NF com a PinPag?</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            De acordo com as diretrizes da PinPag (alinhamento comercial com a analista Bárbara):
+                        </p>
+                        <div class="bg-[#090d16] p-3 rounded-lg border border-slate-800 text-[11px] text-slate-300 space-y-1.5">
+                            <p>⚠️ <strong>Apenas Grandes Operações:</strong> Não é exigida Nota Fiscal em toda e qualquer venda. A comprovação fiscal só é solicitada em operações de alto ticket <strong>acima de R$ 50.000,00</strong>.</p>
+                            <p class="pt-1 border-t border-slate-800">💼 <strong>Mesma NF do Cliente:</strong> Não há necessidade de emitir Notas fiscais adicionais para a PinPag ou alterar estoque e CFOP. A nota enviada para eles é a <strong>mesma NF-e de venda que o lojista emite habitualmente para o seu cliente final</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listagem de Perguntas Frequentes Gerais -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#090d16] p-6 rounded-3xl border border-slate-900">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Dúvidas Gerais (FAQ)</h3>
+                    <p class="text-xs text-slate-400">Encontre respostas rápidas e diretas para partilhar com os clientes</p>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                        <svg class="h-4 w-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </span>
+                    <input type="text" id="faq-search" oninput="filterFaqs()" placeholder="Filtrar FAQ..." class="w-full pl-9 pr-4 py-2 bg-[#030712] border border-slate-800 rounded-xl text-xs placeholder-slate-500 text-white focus:outline-none focus:border-orange-500">
+                </div>
+            </div>
+
+            <div class="space-y-3" id="faq-list">
+                
+                <!-- FAQ Crédito Parcelado Titular vs Estabelecimento -->
+                <div class="faq-item bg-[#090d16] border border-slate-900 rounded-2xl overflow-hidden transition-all">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-5 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-white text-sm faq-question">Qual a diferença entre Crédito Parcelado Titular e Crédito Parcelado Estabelecimento?</span>
+                        <svg class="w-5 h-5 text-slate-500 transition-transform duration-250 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-300 border-t border-slate-850 pt-4 leading-relaxed">
+                        🔹 <strong>Crédito Parcelado Titular:</strong> O titular do cartão (comprador) assume as taxas e juros de parcelamento aplicados na maquininha. É a opção padrão mais utilizada pelo lojista para repasse.<br>
+                        🔹 <strong>Crédito Parcelado Estabelecimento:</strong> O estabelecimento (lojista) absorve as taxas de parcelamento, recebendo um valor líquido menor para garantir juros zero ao cliente final.
+                    </div>
+                </div>
+
+                <!-- FAQ Margem de Retorno -->
+                <div class="faq-item bg-[#090d16] border border-slate-900 rounded-2xl overflow-hidden transition-all">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-5 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-white text-sm faq-question">Como funciona e quanto é a margem de retorno configurável?</span>
+                        <svg class="w-5 h-5 text-slate-500 transition-transform duration-250 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-300 border-t border-slate-850 pt-4 leading-relaxed">
+                        A G30 Pay conta com uma margem de retorno flexível de <strong>até 12% de retorno</strong>. Ao processar transações com margem de retorno, essa divisão é adicionada ao saldo liquidado da sua conta de forma instantânea.
+                    </div>
+                </div>
+
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-[#090d16] border border-slate-900 rounded-2xl overflow-hidden transition-all">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-5 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-white text-sm faq-question">O Cliente Lions tem de pagar mensalidade?</span>
+                        <svg class="w-5 h-5 text-slate-500 transition-transform duration-250 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-300 border-t border-slate-850 pt-4 leading-relaxed">
+                        Não, de todo. O cliente associado ao plano Lions não tem qualquer custo de mensalidade. A única condição para usufruir da isenção vitalícia é a utilização normal e regular da máquina nas suas cobranças diárias.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-[#090d16] border border-slate-900 rounded-2xl overflow-hidden transition-all">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-5 flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-white text-sm faq-question">Quais as taxas de mensalidade e isenções do plano G30 Pro?</span>
+                        <svg class="w-5 h-5 text-slate-500 transition-transform duration-250 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-300 border-t border-slate-850 pt-4 leading-relaxed">
+                        A mensalidade regular para o plano G30 Pro é de <strong>R$ 157,00</strong>. Contudo, se a empresa transacionar a partir de <strong>R$ 30.000,00 por mês</strong>, a mensalidade será completamente isenta de forma automática no mês correspondente.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 7: ASSISTENTE DE IA (CO-PILOTO CS COM SUPORTE GEMINI) -->
+        <div id="tab-ai-copilot" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-[#090d16] border border-orange-500/10 rounded-3xl p-6 neon-border">
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-800 pb-4">
+                    <div class="bg-orange-500/10 p-2.5 rounded-xl text-orange-500">
+                        <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-white">Copiloto Inteligente de Vendas G30 Pay ✨</h3>
+                        <p class="text-xs text-slate-400">Gere respostas, contorne objeções e estruture propostas consultivas para seus clientes em tempo real utilizando a API do Gemini.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Painel de Seleção e Entrada de Dúvidas -->
+                    <div class="lg:col-span-5 space-y-4 bg-[#030712] p-5 rounded-2xl border border-slate-800/60">
+                        
+                        <!-- Opção 1: Contornador de Objeções Rápidas -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Contornar Objeção do Cliente ✨</label>
+                            <select id="ai-objection-selector" onchange="applyObjectionTemplate()" class="w-full bg-[#090d16] border border-slate-800 px-3 py-2.5 rounded-xl focus:outline-none focus:border-orange-500 text-xs font-semibold text-slate-200">
+                                <option value="">-- Selecione uma objeção comum --</option>
+                                <option value="taxa_alta">"A taxa do débito ou parcelamento de vocês está muito cara."</option>
+                                <option value="prazo_recebimento">"Não quero usar conta digital para receber em 30 minutos, prefiro meu banco."</option>
+                                <option value="mensalidade_lions">"A concorrência me oferece maquininha grátis sem taxas adicionais."</option>
+                                <option value="estoque_nota">"Não quero emitir nota fiscal de faturamento total para a Pinpag."</option>
+                                <option value="desistencia_maquina">"Quero cancelar o contrato e devolver a maquininha física."</option>
+                            </select>
+                        </div>
+
+                        <!-- Opção 2: Gerador de Pitch por Segmento -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Gerar Roteiro por Segmento ✨</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="generateSegmentPitch('Oficina Mecânica / Auto Center')" class="px-3 py-2 bg-[#090d16] hover:bg-orange-500/10 border border-slate-800 text-slate-300 rounded-xl text-xs font-semibold transition-all">🏎️ Auto Center</button>
+                                <button onclick="generateSegmentPitch('Concessionária / Revenda de Usados')" class="px-3 py-2 bg-[#090d16] hover:bg-orange-500/10 border border-slate-800 text-slate-300 rounded-xl text-xs font-semibold transition-all">🚙 Revenda Usados</button>
+                                <button onclick="generateSegmentPitch('Autoescola / Despachante')" class="px-3 py-2 bg-[#090d16] hover:bg-orange-500/10 border border-slate-800 text-slate-300 rounded-xl text-xs font-semibold transition-all">📝 Despachante</button>
+                                <button onclick="generateSegmentPitch('Loja de Autopeças')" class="px-3 py-2 bg-[#090d16] hover:bg-orange-500/10 border border-slate-800 text-slate-300 rounded-xl text-xs font-semibold transition-all">⚙️ Autopeças</button>
+                            </div>
+                        </div>
+
+                        <!-- Entrada Livre para Chat / Dúvidas Fiscais e Operacionais -->
+                        <div class="pt-2 border-t border-slate-850">
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Perguntar para a IA G30 ✨</label>
+                            <textarea id="ai-custom-prompt" rows="4" placeholder="Ex: Como funciona o faturamento das notas fiscais para transações de faturamento de 10.000 reais?" class="w-full bg-[#090d16] border border-slate-800 px-4 py-3 rounded-xl focus:outline-none focus:border-orange-500 text-xs text-white placeholder-slate-600 resize-none"></textarea>
+                        </div>
+
+                        <button onclick="askGeminiCopilot()" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-slate-950 text-xs font-black py-3 rounded-xl transition-all shadow-lg shadow-orange-500/10 uppercase tracking-widest">
+                            <svg class="w-4 h-4 animate-spin hidden" id="ai-loading-spinner" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span>Consultar Assistente ✨</span>
+                        </button>
+                    </div>
+
+                    <!-- Resultados da Geração do Gemini -->
+                    <div class="lg:col-span-7 flex flex-col justify-between bg-gradient-to-b from-slate-900 to-[#030712] border border-slate-800 p-6 rounded-2xl relative min-h-[350px]">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                                <span class="text-[9px] bg-orange-600/20 text-orange-400 border border-orange-500/30 px-2.5 py-1 rounded-md font-bold uppercase tracking-widest">Resposta Gerada</span>
+                                <span class="text-[10px] text-slate-500">Pronto para WhatsApp</span>
+                            </div>
+
+                            <!-- Área Dinâmica de Resposta -->
+                            <div id="ai-response-box" class="text-xs text-slate-300 leading-relaxed space-y-3 whitespace-pre-wrap max-h-[400px] overflow-y-auto pr-2">
+                                <p class="text-slate-500 italic">Insira ou selecione um tema de suporte comercial à esquerda e clique em "Consultar Assistente" para que a inteligência artificial do Gemini formule a resposta correta.</p>
+                            </div>
+
+                            <!-- Alerta de Erro caso ocorra falha de API -->
+                            <div id="ai-error-box" class="hidden p-4 bg-red-950/40 border border-red-800 rounded-xl text-xs text-red-400 space-y-1">
+                                <p class="font-bold">Falha na Comunicação:</p>
+                                <p id="ai-error-message">Não foi possível conectar-se ao servidor de inteligência do Gemini. Verifique as credenciais ou tente novamente em instantes.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex gap-3 border-t border-slate-850/50 mt-4">
+                            <button onclick="copyGeneratedResponse()" class="flex-grow inline-flex items-center justify-center gap-2 bg-[#030712] hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-bold py-3 rounded-xl transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                                Copiar para Área de Transferência
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé Informativo -->
+    <footer class="border-t border-slate-900 bg-[#030712] py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <p>© 2026 G30 Pay. Todos os direitos reservados. Material de uso interno para equipes de Customer Success (CS).</p>
+            <div class="flex gap-4">
+                <a href="https://g30pay.pinpag.com.br/#/" target="_blank" class="hover:text-slate-300 transition-colors">Portal da Conta Digital</a>
+                <span>•</span>
+                <span class="font-semibold text-orange-500">Venda Saudável & Ativação Rápida</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Interatividade do Painel -->
+    <script>
+        // Inicialização do documento
+        window.onload = function() {
+            populateRatesTable();
+        };
+
+        // Popula tabela estática para referência rápida do CS
+        function populateRatesTable() {
+            const tableBody = document.getElementById('table-rates-body');
+            if (!tableBody) return;
+            tableBody.innerHTML = '';
+
+            // Adiciona Débito como primeira linha
+            const debitRow = document.createElement('tr');
+            debitRow.className = 'hover:bg-slate-900/40 transition-colors';
+            debitRow.innerHTML = `
+                <td class="py-4 px-6 text-orange-400 font-extrabold">Débito (À Vista)</td>
+                <td class="py-4 px-6 text-right font-mono font-bold text-white">1,50%</td>
+                <td class="py-4 px-6 text-right font-mono hidden sm:table-cell text-slate-400">R$ 985,00</td>
+                <td class="py-4 px-6 text-right">
+                    <button onclick="copyRateText('Débito', 1.50)" class="text-xs bg-[#030712] hover:bg-orange-500 hover:text-slate-950 transition-colors border border-slate-800 px-3.5 py-1.5 rounded-lg font-bold">Copiar Taxa</button>
+                </td>
+            `;
+            tableBody.appendChild(debitRow);
+
+            const rates = {
+                'debito': 1.50,
+                '1': 4.10, '2': 3.55, '3': 3.10, '4': 2.90, '5': 2.80, '6': 2.70,
+                '7': 2.70, '8': 2.65, '9': 2.55, '10': 2.45, '11': 2.40, '12': 2.40,
+                '13': 2.40, '14': 2.40, '15': 2.40, '16': 2.40, '17': 2.40, '18': 2.35,
+                '19': 2.35, '20': 2.35, '21': 2.35, '22': 2.35, '23': 2.35, '24': 2.35
+            };
+
+            // Popula linhas de Crédito
+            for (let i = 1; i <= 24; i++) {
+                if (i > 12 && i !== 15 && i !== 18 && i !== 21 && i !== 24) continue; // Filtrado para as principais parcelas consultadas
+                
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-900/40 transition-colors border-t border-slate-800/20';
+                
+                const label = i === 1 ? '1x (À Vista)' : `${i}x (Parcelado)`;
+                const rate = rates[i];
+                const netAmount = 1000 * (1 - (rate / 100));
+                
+                // Marcação de bandeira exclusiva Visa/Elo
+                const suffix = i > 21 ? '<span class="text-[9px] bg-orange-500/10 text-orange-400 px-1.5 py-0.5 rounded ml-1.5 font-bold">Visa/Elo</span>' : '';
+
+                row.innerHTML = `
+                    <td class="py-4 px-6 font-semibold text-slate-300">${label} ${suffix}</td>
+                    <td class="py-4 px-6 text-right font-mono text-white">${rate.toFixed(2)}%</td>
+                    <td class="py-4 px-6 text-right font-mono hidden sm:table-cell text-slate-400">R$ ${netAmount.toFixed(2).replace('.', ',')}</td>
+                    <td class="py-4 px-6 text-right">
+                        <button onclick="copyRateText('${i}x', ${rate})" class="text-xs bg-[#030712] hover:bg-orange-500 hover:text-slate-950 transition-colors border border-slate-800 px-3.5 py-1.5 rounded-lg font-bold">Copiar Taxa</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            }
+        }
+
+        // Copiar texto da taxa diretamente para envio ou referência
+        function copyRateText(label, value) {
+            const textToCopy = `Taxa G30 Pay (${label}): ${value.toFixed(2)}%`;
+            copyToClipboard(textToCopy, `Taxa de ${label} copiada com sucesso!`);
+        }
+
+        // Altera abas de conteúdo
+        function switchTab(targetTabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll('[id^="btn-tab-"]').forEach(btn => {
+                btn.className = "px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 text-slate-400 hover:text-slate-200 flex items-center gap-2 relative";
+            });
+
+            const targetElement = document.getElementById(targetTabId);
+            if (targetElement) {
+                targetElement.classList.remove('hidden');
+            }
+
+            const activeBtn = document.getElementById('btn-' + targetTabId);
+            if (activeBtn) {
+                activeBtn.className = "px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-[#090d16] text-orange-500 border border-orange-500/10 flex items-center gap-2 relative";
+            }
+        }
+
+        // Sistema FAQ (Accordion)
+        function toggleFaq(buttonElement) {
+            const answerDiv = buttonElement.nextElementSibling;
+            const svgIcon = buttonElement.querySelector('svg');
+            
+            if (answerDiv.classList.contains('hidden')) {
+                answerDiv.classList.remove('hidden');
+                svgIcon.classList.add('rotate-180');
+                buttonElement.parentElement.classList.add('border-slate-700', 'bg-slate-900/50');
+            } else {
+                answerDiv.classList.add('hidden');
+                svgIcon.classList.remove('rotate-180');
+                buttonElement.parentElement.classList.remove('border-slate-700', 'bg-slate-900/50');
+            }
+        }
+
+        // Filtro Dinâmico de FAQ
+        function filterFaqs() {
+            const query = document.getElementById('faq-search').value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const questionText = item.querySelector('.faq-question').innerText.toLowerCase();
+                const answerText = item.querySelector('.faq-answer').innerText.toLowerCase();
+                
+                if (questionText.includes(query) || answerText.includes(query)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Pesquisa global de termos (Consultivo)
+        function searchEverything() {
+            const query = document.getElementById('global-search').value.toLowerCase();
+            if (query.trim() === '') return;
+
+            if (query.includes('faq') || query.includes('dúvida') || query.includes('pergunta') || query.includes('mensalidade') || query.includes('seguro') || query.includes('nota') || query.includes('fiscal') || query.includes('faturamento')) {
+                switchTab('tab-faq');
+                document.getElementById('faq-search').value = query;
+                filterFaqs();
+            } 
+            else if (query.includes('video') || query.includes('treinar') || query.includes('terminal') || query.includes('instrução') || query.includes('passo') || query.includes('manual')) {
+                switchTab('tab-videos');
+            }
+            else if (query.includes('taxa') || query.includes('juro') || query.includes('tabela')) {
+                switchTab('tab-simulator');
+            }
+            else if (query.includes('cadastro') || query.includes('registo') || query.includes('link') || query.includes('banco') || query.includes('resposta') || query.includes('ccp') || query.includes('forms') || query.includes('devolução') || query.includes('cancelar')) {
+                switchTab('tab-registration');
+            }
+            else if (query.includes('script') || query.includes('conversar') || query.includes('roteiro') || query.includes('falar') || query.includes('objeção')) {
+                switchTab('tab-scripts');
+            }
+            else if (query.includes('ia') || query.includes('inteligência') || query.includes('gemini') || query.includes('assistente')) {
+                switchTab('tab-ai-copilot');
+            }
+        }
+
+        // Cópia para Clipboard
+        function copyToClipboard(text, customMessage) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            showToast(customMessage || 'Copiado para a área de transferência!');
+        }
+
+        // Wrapper helper
+        function copyText(str, msg) {
+            copyToClipboard(str, msg);
+        }
+
+        function copyRawTemplate() {
+            const lines = [
+                "Olá! Para efetuar o registo da sua conta e programar os recebimentos das vendas diretamente no seu banco habitual, por favor envie-nos os seguintes dados detalhados abaixo:",
+                "",
+                "🔹 Nome Completo / Razão Social:",
+                "🔹 CNPJ:",
+                "🔹 Banco:",
+                "🔹 Agência:",
+                "🔹 Número de Conta:",
+                "🔹 Tipo de Conta (Corrente ou Poupança):",
+                "",
+                "Lembramos que, nesta modalidade, o prazo para recebimento de vendas é de até 2 dias úteis."
+            ];
+            copyToClipboard(lines.join("\n"), "Template de mensagem copiado!");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgSpan = document.getElementById('toast-message');
+            msgSpan.innerText = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // ==========================================
+        // INTEGRAÇÃO INTELECTUAL DA API DO GEMINI
+        // ==========================================
+        
+        // System Prompt para parametrizar a IA como Especialista G30 CS
+        const systemPromptIA = `Você é o Copiloto de Inteligência Artificial do G30 Pay ✨, um assistente de suporte altamente qualificado e empático para a equipe de Customer Success (CS) da PinPag G30 Pay.
+Seu objetivo é gerar roteiros consultivos para WhatsApp de fácil leitura para resolver as dúvidas do CS e ajudar a fechar lojistas.
+
+Parâmetros operacionais estritos do Ecossistema G30 Pay:
+1. Taxa de débito padrão: 1,50% à vista.
+2. Parcelamento máximo: até 21x para qualquer bandeira; até 24x exclusivo para Visa e Elo.
+3. Liquidação rápida: em até 30 minutos na Conta Digital G30 Pay (Pinpag) ou em até 2 dias úteis para bancos comerciais habituais.
+4. Cliente Lions: zero mensalidade vitalícia, sem metas absurdas, necessitando apenas de utilização regular.
+5. Plano G30 Pro: mensalidade de R$ 157,00, totalmente isento caso transacione acima de R$ 30.000,00/mês.
+6. Retorno Flexível (até 12%): perfis de retorno comercial configuráveis instantaneamente na maquininha física.
+7. Integração Gideão: consulta rápida de débitos estaduais e multas de IPVA/licenciamento na própria maquininha, com parcelamento em até 24x.
+8. Regras Fiscais de Notas Fiscais: emissão exigida apenas para faturamentos acumulados acima de R$ 50.000,00. Utiliza-se a mesma NF-e de venda emitida para o cliente final. O valor de cálculo é sobre o valor bruto total transacionado (ex: venda de 10.000 + retorno de 100 = nota de 10.100).
+9. Fluxo de Devolução: o CS deve tentar contornar a situação reforçando os diferenciais. Se falhar, coletar Nome, CNPJ, Endereço com CEP e NS da máquina. Logística reversa com representante Pinpag local ou postagem reversa dos Correios liberada pelo Daniel no painel.
+
+Ao responder objeções ou dúvidas, estruture a mensagem no seguinte formato:
+- Use formatação clara com marcadores de listas e títulos em negrito (*).
+- Escreva uma mensagem muito agradável e persuasiva que o CS possa copiar e colar no WhatsApp.
+- Seja objetivo e focado nas dores comuns do lojista de automóveis/autopeças.`;
+
+        // Templates de Objeções Rápidas
+        function applyObjectionTemplate() {
+            const objection = document.getElementById('ai-objection-selector').value;
+            const promptArea = document.getElementById('ai-custom-prompt');
+            
+            if (objection === 'taxa_alta') {
+                promptArea.value = 'O cliente está reclamando que a taxa de débito de 1.50% e as taxas de parcelamento estão muito altas em comparação com a rede concorrente. Como contornar isso com o ecossistema G30 Pay e faturamento flexível de até 12% de retorno?';
+            } else if (objection === 'prazo_recebimento') {
+                promptArea.value = 'O lojista quer receber na hora, mas se recusa a abrir a nossa Conta Digital Pinpag para liquidação rápida de 30 minutos e quer receber no banco habitual dele. O que o CS deve falar?';
+            } else if (objection === 'mensalidade_lions') {
+                promptArea.value = 'O lojista está dizendo que a concorrência oferece maquininha grátis de comodato sem nenhuma taxa mensal e está balançando. Como convencer usando os planos Lions e G30 Pro?';
+            } else if (objection === 'estoque_nota') {
+                promptArea.value = 'O lojista está com medo de como vai funcionar a emissão de nota fiscal para Pinpag, achando que isso vai prejudicar o estoque dele ou duplicar a nota do cliente final. Como explicar o fluxo de notas acima de R$ 50.000,00 e o alinhamento da Bárbara?';
+            } else if (objection === 'desistencia_maquina') {
+                promptArea.value = 'O cliente solicitou a devolução da maquininha e cancelamento do contrato. Como o CS deve agir de acordo com o fluxo padrão (tentativa de contraponto e as informações necessárias)?';
+            } else {
+                promptArea.value = '';
+            }
+        }
+
+        // Atalhos de Roteiros de Segmento
+        function generateSegmentPitch(segmentName) {
+            const promptArea = document.getElementById('ai-custom-prompt');
+            promptArea.value = `Gere uma proposta de valor perfeita focada no segmento de "${segmentName}". Mostre como a G30 Pay resolve os problemas comuns deles (ex: parcelamento estendido de até 24x para autopeças/serviços de alto ticket, margens de retorno de até 12% na maquininha, IPVA e licenciamento com Gideão).`;
+            askGeminiCopilot();
+        }
+
+        // Função de envio à API com Backoff Exponencial e Tratamento de Erros
+        async function askGeminiCopilot() {
+            const promptInput = document.getElementById('ai-custom-prompt').value;
+            const responseBox = document.getElementById('ai-response-box');
+            const spinner = document.getElementById('ai-loading-spinner');
+            const errorBox = document.getElementById('ai-error-box');
+            const errorMessage = document.getElementById('ai-error-message');
+
+            if (!promptInput.trim()) {
+                showToast("Por favor, digite ou selecione um tema de consulta!");
+                return;
+            }
+
+            // Ativa loaders
+            spinner.classList.remove('hidden');
+            errorBox.classList.add('hidden');
+            responseBox.innerHTML = '<p class="text-orange-400 font-bold animate-pulse">A consultar a Inteligência Artificial do G30 Pay... Por favor, aguarde.</p>';
+
+            // Configuração da API do Gemini
+            const apiKey = ""; // A plataforma injeta a chave automaticamente em tempo de execução
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: promptInput }]
+                }],
+                systemInstruction: {
+                    parts: [{ text: systemPromptIA }]
+                }
+            };
+
+            let delay = 1000;
+            let success = false;
+            let responseText = "";
+
+            // Loop de Retry de até 5 vezes com Backoff Exponencial
+            for (let attempt = 1; attempt <= 5; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP erro código ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    responseText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    
+                    if (responseText) {
+                        success = true;
+                        break; // Sucesso obtido
+                    } else {
+                        throw new Error("Resposta de API retornada como vazia.");
+                    }
+
+                } catch (error) {
+                    if (attempt === 5) {
+                        // Última tentativa falhou
+                        spinner.classList.add('hidden');
+                        errorBox.classList.remove('hidden');
+                        errorMessage.innerText = `Ocorreu uma falha persistente ao tentar comunicar-se com a IA: ${error.message}. Entre em contato com o suporte ou tente novamente em instantes.`;
+                        responseBox.innerHTML = '<p class="text-red-400 font-bold">⚠️ Falha no processamento. Tente novamente.</p>';
+                        return;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2; 
+                }
+            }
+
+            // Exibição do Sucesso
+            if (success) {
+                spinner.classList.add('hidden');
+                responseBox.innerText = responseText;
+                showToast("Resposta gerada pela IA com sucesso!");
+            }
+        }
+
+        // Copiar Resposta Gerada pela IA
+        function copyGeneratedResponse() {
+            const responseBox = document.getElementById('ai-response-box');
+            if (responseBox.innerText.includes("Insira ou selecione um tema")) {
+                showToast("Nenhuma resposta gerada ainda!");
+                return;
+            }
+            copyToClipboard(responseBox.innerText, "Mensagem da IA copiada para o WhatsApp!");
+        }
+    </script>
+</body>
+</html>
